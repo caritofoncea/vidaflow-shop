@@ -13,12 +13,12 @@ import {
 import { getProductImage } from "@/lib/product-images";
 import { getProductDetails } from "@/lib/product-details";
 import ProductCard from "@/components/products/ProductCard";
+import AddToOrderButton from "@/components/order/AddToOrderButton";
 import Link from "next/link";
 import {
   ArrowLeft,
   MessageCircle,
   ExternalLink,
-  Star,
   Check,
   Beaker,
   BookOpen,
@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils";
 export default function ProductDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
-  const { t, locale, country, whatsappLink, localePath } = useI18n();
+  const { t, locale, country, setCountry, whatsappLink, localePath } = useI18n();
   const product = getProductBySlug(slug);
   const details = getProductDetails(slug);
   const [activeTab, setActiveTab] = useState<"ingredients" | "howToUse" | "details">("ingredients");
@@ -60,7 +60,12 @@ export default function ProductDetailPage() {
   const slogan = details?.slogan[locale];
   const desc = details?.longDescription?.[locale] || product.shortDescription[locale];
   const benefits = product.benefits[locale];
-  const price = formatPrice(product, country);
+  const available = product.countries.includes(country);
+  // When not sold in the selected country, show the price where it is sold.
+  const saleCountry = available ? country : product.countries[0];
+  const saleCountryName =
+    saleCountry === "GT" ? "Guatemala" : locale === "es" ? "Estados Unidos" : "the United States";
+  const price = formatPrice(product, saleCountry);
   const payLink = getPaymentLink(product, country);
   const cat = categoryMeta[product.category];
   const related = getRelatedProducts(slug, country, 3);
@@ -103,12 +108,6 @@ export default function ProductDetailPage() {
                 className="object-contain"
                 priority
               />
-
-              {/* Rating badge */}
-              <div className="absolute top-5 left-5 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-md border border-stone-100">
-                <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
-                <span className="text-sm font-semibold text-stone-700">4.9</span>
-              </div>
 
               {/* Seasonal badge */}
               {product.isSeasonal && product.isSeasonalActive && (
@@ -172,8 +171,10 @@ export default function ProductDetailPage() {
             {/* Price */}
             <div className="flex items-center flex-wrap gap-3 mb-6">
               <span className="text-3xl font-bold text-stone-900">{price}</span>
-              <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium">
-                {locale === "es" ? "Disponible" : "Available"}
+              <span className={cn("px-3 py-1 rounded-full text-sm font-medium", available ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800")}>
+                {available
+                  ? locale === "es" ? "Disponible" : "Available"
+                  : locale === "es" ? `Solo en ${saleCountryName}` : `Only in ${saleCountryName}`}
               </span>
               <span className="text-sm text-stone-400">{product.format}</span>
             </div>
@@ -204,16 +205,26 @@ export default function ProductDetailPage() {
             )}
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 mb-8">
-              <a
-                href={payLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-full transition-all hover:shadow-xl"
-              >
-                <ExternalLink className="w-5 h-5" />
-                {locale === "es" ? "Comprar Ahora" : "Buy Now"}
-              </a>
+            <div className="flex flex-col sm:flex-row gap-3 mb-3">
+              {available ? (
+                <a
+                  href={payLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-full transition-all hover:shadow-xl"
+                >
+                  <ExternalLink className="w-5 h-5" />
+                  {locale === "es" ? "Comprar Ahora" : "Buy Now"}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setCountry(saleCountry)}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 bg-stone-900 hover:bg-stone-800 text-white font-semibold rounded-full transition-all hover:shadow-xl"
+                >
+                  {locale === "es" ? `Comprar en ${saleCountryName}` : `Shop in ${saleCountryName}`}
+                </button>
+              )}
               <a
                 href={whatsappLink(
                   locale === "es" ? `¡Hola! Quiero pedir ${name}.` : `Hi! I want to order ${name}.`
@@ -225,6 +236,9 @@ export default function ProductDetailPage() {
                 <MessageCircle className="w-5 h-5" />
                 {t.products.orderWhatsApp}
               </a>
+            </div>
+            <div className="mb-8">
+              {available && <AddToOrderButton slug={product.slug} className="w-full px-6 py-3.5 text-sm" />}
             </div>
 
             {/* Tabs */}

@@ -39,6 +39,7 @@ export const productImages: Record<string, string> = {
 
   // ── ENERGY & REVITALIZATION ────────────────────────────────────
   "vita-xtra-t": `${P}/vita-xtra-t.webp`,    // ✓ DIRECT
+  "vitaenergia": `${P}/vita-xtra-t-gt.webp`, // ✓ DIRECT
   "nutraday": `${P}/nutraday.webp`,          // ✓ DIRECT
 
   // ── IMMUNE SUPPORT ─────────────────────────────────────────────
@@ -102,10 +103,9 @@ export const productImages: Record<string, string> = {
 };
 
 // Per-country image overrides — for products whose packaging/branding differs
-// by market (e.g. Vita Xtra T+ in the US is sold as "VitaEnergía" in Guatemala).
+// by market.
 // All sources still come from catalog-uploads.
 export const productImagesByCountry: Record<string, Partial<Record<"US" | "GT", string>>> = {
-  "vita-xtra-t": { US: `${P}/vita-xtra-t.webp`, GT: `${P}/vita-xtra-t-gt.webp` },
 };
 
 // Category-based fallback — closest catalog infographic per category

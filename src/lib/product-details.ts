@@ -90,7 +90,7 @@ export const productDetails: Record<string, ProductDetail> = {
     preparation: COLD,
   },
   "rexet": {
-    sku: "146674", unitsPerBox: 28,
+    sku: "150473", unitsPerBox: 28,
     servingSize: { en: "1 effervescent stick (5 g) in 180 ml cold water", es: "1 stick efervescente (5 g) en 180 ml de agua fría" },
     slogan: { en: "Prep and reset your body.", es: "¡Prepara y reinicia tu cuerpo!" },
     longDescription: {
@@ -112,7 +112,7 @@ export const productDetails: Record<string, ProductDetail> = {
     preparation: { en: "Sprinkle the contents of the sachet over your cold or hot meal to taste and mix gently.", es: "Espolvorear al gusto el contenido del sobre en tu plato de comida fría o caliente y mezclar con cuidado." },
   },
   "prunex1": {
-    sku: "147763", unitsPerBox: 28,
+    sku: "143254", unitsPerBox: 28,
     servingSize: { en: "½–1 stick (5 g) in 180 ml hot water", es: "½–1 stick (5 g) en 180 ml de agua caliente" },
     slogan: { en: "Free up your digestive transit.", es: "¡Libera el tránsito en tu sistema digestivo!" },
     longDescription: {
@@ -149,7 +149,7 @@ export const productDetails: Record<string, ProductDetail> = {
 
   // ════════════════════ CORE — ENERGY ════════════════════
   "vita-xtra-t": {
-    sku: "147329", unitsPerBox: 28,
+    sku: "142319", unitsPerBox: 28,
     servingSize: { en: "1 stick (5 g) in 180 ml cold water", es: "1 stick (5 g) en 180 ml de agua fría" },
     slogan: { en: "Live every day with first-day energy.", es: "¡Para que vivas cada día con la energía del primero!" },
     longDescription: {
@@ -157,6 +157,17 @@ export const productDetails: Record<string, ProductDetail> = {
       es: "Bebida antioxidante, energizante, multivitamínica y multimineral única, una poderosa fuente nutricional que te brinda energía física y vitalidad. Su fórmula Clean Label te ayuda a obtener un efecto prolongado de energía mientras reduce la oxidación celular.",
     },
     usage: { en: "One or two sticks a day as a snack, or as a shake or smoothie.", es: "Uno o dos sticks al día como snack, o como batido o smoothie." },
+    preparation: COLD, restrictions: ALLERGEN,
+  },
+  "vitaenergia": {
+    sku: "142411", unitsPerBox: 30,
+    servingSize: { en: "1 stick (7.5 g) in 180 ml cold water", es: "1 stick (7.5 g) en 180 ml de agua fría" },
+    slogan: { en: "Give your body daily protection and energy.", es: "¡Dale a tu cuerpo protección y energía diaria!" },
+    longDescription: {
+      en: "Nutritious multivitamin drink full of minerals, with a delicious purple corn refresher flavor. Its antioxidants and micronutrient mix help ease the feeling of fatigue and help reduce cell oxidation.",
+      es: "Bebida nutritiva multivitamínica llena de minerales, con delicioso sabor a refresco de maíz morado. Sus antioxidantes y su mezcla de micronutrientes ayudan a disipar la sensación de fatiga y a reducir la oxidación de las células.",
+    },
+    usage: { en: "One or two sticks a day, preferably when you wake up.", es: "Uno o dos sticks al día, de preferencia al levantarse." },
     preparation: COLD, restrictions: ALLERGEN,
   },
   "nutraday": {
@@ -197,7 +208,7 @@ export const productDetails: Record<string, ProductDetail> = {
 
   // ════════════════════ ENHANCING — WEIGHT ════════════════════
   "thermo-t3": {
-    sku: "147328", unitsPerBox: 28,
+    sku: "142323", unitsPerBox: 28,
     servingSize: { en: "1 stick (5 g) in 180 ml hot water", es: "1 stick (5 g) en 180 ml de agua caliente" },
     slogan: { en: "Turn fat into energy.", es: "¡Transforma la grasa en energía!" },
     longDescription: {
@@ -209,7 +220,7 @@ export const productDetails: Record<string, ProductDetail> = {
     restrictions: { en: "Not suitable for people with hypertension, heart conditions, or caffeine sensitivity. Made in a facility that also processes milk, dairy, eggs, and soy.", es: "No apto para personas hipertensas, con problemas cardiacos o hipersensibilidad a la cafeína. Elaborado en equipos donde se procesa leche, productos lácteos, huevos y soya." },
   },
   "nocarb-t": {
-    sku: "143154", unitsPerBox: 28,
+    sku: "142324", unitsPerBox: 28,
     servingSize: { en: "1 stick (5 g) in 180 ml hot water", es: "1 stick (5 g) en 180 ml de agua caliente" },
     slogan: { en: "Keep carbs in check.", es: "¡Pon los carbohidratos en raya!" },
     longDescription: {
@@ -321,7 +332,7 @@ export const productDetails: Record<string, ProductDetail> = {
     preparation: HOT,
   },
   "beauty-in": {
-    sku: "143406", unitsPerBox: 28,
+    sku: "146502", unitsPerBox: 28,
     servingSize: { en: "1 stick (5 g) in 180 ml cold water", es: "1 stick (5 g) en 180 ml de agua fría" },
     slogan: { en: "True beauty starts from within.", es: "¡El secreto de la verdadera belleza viene desde adentro!" },
     longDescription: {

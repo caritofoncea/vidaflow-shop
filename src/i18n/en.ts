@@ -207,7 +207,7 @@ export const en = {
       {
         question: "How do I order VidaFlow products?",
         answer:
-          "You can order directly through our website or contact us via WhatsApp for personalized assistance. Our team is happy to help you choose the right products for your goals.",
+          "For a single product, tap Buy. For several, tap Add to order on each one and send us the list on WhatsApp: we'll send you one payment link with everything. Our team is happy to help you choose the right products for your goals.",
       },
       {
         question: "Do you ship internationally?",
@@ -217,7 +217,7 @@ export const en = {
       {
         question: "What is VidaFlow's return policy?",
         answer:
-          "We offer a 30-day satisfaction guarantee. If you're not completely happy with your purchase, contact us via WhatsApp or email for a hassle-free return or exchange.",
+          "Exchanges and returns are handled by Fuxion under its official policy. If your product has a manufacturing defect, you can file a claim up to 30 days after receiving it; for delivery errors, up to 2 days. Message us on WhatsApp and we'll guide you.",
       },
       {
         question: "Are VidaFlow products gluten-free and vegan?",
@@ -260,7 +260,7 @@ export const en = {
     title: "Our Products",
     subtitle: "Premium wellness solutions for every dimension of your health.",
     filterAll: "All",
-    addToCart: "Add to Cart",
+    addToCart: "Add to order",
     orderWhatsApp: "Order via WhatsApp",
     benefits: "Benefits",
     ingredients: "Ingredients",

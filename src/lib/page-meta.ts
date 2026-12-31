@@ -15,7 +15,7 @@ export function ogLocale(locale: Locale): string {
 }
 
 export const pageMeta: Record<
-  "home" | "products" | "about" | "contact",
+  "home" | "products" | "about" | "contact" | "policies",
   Record<Locale, Meta>
 > = {
   home: {
@@ -66,6 +66,16 @@ export const pageMeta: Record<
       title: "Contáctanos — Escríbenos por WhatsApp",
       description:
         "¿Preguntas sobre los productos de bienestar VidaFlow? Escríbenos por WhatsApp al +502 3568 4071 o por correo. Te ayudamos a elegir los productos ideales para tus metas.",
+    },
+  },
+  policies: {
+    en: {
+      title: "Shipping, Returns & Privacy",
+      description: "How shipping, returns, and your personal data work when you order through VidaFlow.",
+    },
+    es: {
+      title: "Envíos, Devoluciones y Privacidad",
+      description: "Cómo funcionan los envíos, las devoluciones y tus datos personales cuando pides con VidaFlow.",
     },
   },
 };

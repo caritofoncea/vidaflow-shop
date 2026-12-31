@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     make("/products", "weekly", 0.9),
     make("/about", "monthly", 0.6),
     make("/contact", "monthly", 0.6),
+    make("/policies", "yearly", 0.3),
   ];
 
   const productRoutes = getVisibleProducts().map((p) =>

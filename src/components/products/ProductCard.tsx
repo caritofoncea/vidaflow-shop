@@ -8,6 +8,7 @@ import { formatPrice, getPaymentLink, categoryMeta } from "@/lib/products";
 import { getProductImage } from "@/lib/product-images";
 import { getProductDetails } from "@/lib/product-details";
 import { ExternalLink, CalendarDays, Package } from "lucide-react";
+import AddToOrderButton from "@/components/order/AddToOrderButton";
 
 export default function ProductCard({ product }: { product: ProductData }) {
   const { locale, country, localePath } = useI18n();
@@ -105,6 +106,10 @@ export default function ProductCard({ product }: { product: ProductData }) {
             {locale === "es" ? "Comprar" : "Buy"}
           </a>
         </div>
+        <AddToOrderButton
+          slug={product.slug}
+          className="mt-2 w-full px-2 py-2.5 text-[11px] sm:text-xs"
+        />
       </div>
     </div>
   );

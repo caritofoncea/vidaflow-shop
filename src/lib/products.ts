@@ -144,7 +144,7 @@ export const products: ProductData[] = [
     ingredients: "Prebiotic Fiber + Vitamins + Minerals",
     flavor: { en: "Lemon", es: "Limón" }, format: "Box 28 x 5g",
     priceUS: 44.0, priceGT: 250.0, currencyUS: "USD", currencyGT: "GTQ",
-    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3109264",
+    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3236640",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3109271",
     image: "/images/products/liquid-fiber.webp", gradient: "from-lime-300 to-green-500",
     countries: ["US", "GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
@@ -164,11 +164,11 @@ export const products: ProductData[] = [
     },
     ingredients: "Fiber Mix (Psyllium, Chicory Inulin, Linseed Mucilage) + Prune Extract + Kelp + Star Anise",
     flavor: { en: "Prune", es: "Ciruela" }, format: "Display 28 x 5g",
-    priceUS: 44.0, priceGT: 310.0, currencyUS: "USD", currencyGT: "GTQ",
-    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3109268",
+    priceUS: null, priceGT: 310.0, currencyUS: "USD", currencyGT: "GTQ",
+    paymentLinkUS: "",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3109273",
     image: "/images/products/prunex1.webp", gradient: "from-purple-300 to-violet-500",
-    countries: ["US", "GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
+    countries: ["GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
     tags: ["fiber", "cleansing", "digestion", "core"],
   },
   {
@@ -186,7 +186,7 @@ export const products: ProductData[] = [
     ingredients: "Alfalfa + Algae (Spirulina & Chlorella) + Spinach + Wheat Grass + Green Apple + Camu Camu + Magnesium + Zinc",
     flavor: { en: "Green Apple", es: "Manzana Verde" }, format: "Box 28 x 5g",
     priceUS: 44.0, priceGT: 375.0, currencyUS: "USD", currencyGT: "GTQ",
-    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3109237",
+    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3236638",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3109236",
     image: "/images/products/obalance.webp", gradient: "from-green-400 to-emerald-600",
     countries: ["US", "GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
@@ -228,7 +228,7 @@ export const products: ProductData[] = [
     ingredients: "Plant Extract Mix (Red Prickly Pear, Lemongrass, Chlorophyll, Acerola, Turmeric, Parsley, Artichoke) + Hydrolyzed Collagen + Taurine + Cysteine + B Complex + Magnesium + Zinc",
     flavor: { en: "Red Prickly Pear", es: "Tuna Roja" }, format: "Box 28 x 5g",
     priceUS: 44.0, priceGT: 310.0, currencyUS: "USD", currencyGT: "GTQ",
-    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3115903",
+    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3236642",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3116007",
     image: "/images/products/rexet.webp", gradient: "from-red-300 to-rose-500",
     countries: ["US", "GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
@@ -307,7 +307,7 @@ export const products: ProductData[] = [
   // ═══════════════════════════════════════════════════════════════
   {
     id: "vita-xtra-t", slug: "vita-xtra-t",
-    name: { en: "Vita Xtra T+", es: "VitaEnergía" },
+    name: { en: "Vita Xtra T+", es: "Vita Xtra T+" },
     category: "energy", productLine: "core",
     shortDescription: {
       en: "Functional antioxidant and energizing drink made from Amazonian Guayusa, Green Tea, and superfruits.",
@@ -319,12 +319,33 @@ export const products: ProductData[] = [
     },
     ingredients: "Guayusa + Green Tea + Acai Berry + Goji Berry + Cordyceps Mycelium + Maca + Ginseng + Purple Corn Anthocyanins",
     flavor: { en: "Purple Corn", es: "Maíz Morado" }, format: "Box 28 x 5g",
-    priceUS: 44.0, priceGT: 310.0, currencyUS: "USD", currencyGT: "GTQ",
-    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3109266",
-    paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3109269",
+    priceUS: 44.0, priceGT: null, currencyUS: "USD", currencyGT: "GTQ",
+    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3236644",
+    paymentLinkGT: "",
     image: "/images/products/vita-xtra-t.webp", gradient: "from-purple-400 to-violet-600",
-    countries: ["US", "GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
+    countries: ["US"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
     tags: ["energy", "antioxidant", "guayusa", "core"],
+  },
+  {
+    id: "vitaenergia", slug: "vitaenergia",
+    name: { en: "VitaEnergía", es: "VitaEnergía" },
+    category: "energy", productLine: "core",
+    shortDescription: {
+      en: "Nutritious multivitamin drink full of minerals, with a delicious purple corn refresher flavor.",
+      es: "Bebida nutritiva multivitamínica llena de minerales, con delicioso sabor a refresco de maíz morado.",
+    },
+    benefits: {
+      en: ["Helps ease the feeling of fatigue", "Supports protein assimilation and the immune system", "Helps reduce cell oxidation and free radicals"],
+      es: ["Ayuda a disipar la sensación de fatiga", "Apoya la asimilación de proteínas y el sistema inmunológico", "Ayuda a reducir la oxidación de las células y los radicales libres"],
+    },
+    ingredients: "Amino Acids + Vitamins + Minerals + Prebiotic Fiber + Purple Corn Anthocyanins + Acai Berry + Camu Camu + Lutein (Marigold Extract)",
+    flavor: { en: "Purple Corn", es: "Maíz Morado" }, format: "Box 30 x 7.5g",
+    priceUS: null, priceGT: 310.0, currencyUS: "USD", currencyGT: "GTQ",
+    paymentLinkUS: "",
+    paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3109269",
+    image: "/images/products/vita-xtra-t-gt.webp", gradient: "from-purple-400 to-violet-600",
+    countries: ["GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
+    tags: ["energy", "antioxidant", "vitamins", "core"],
   },
   {
     id: "nutraday", slug: "nutraday",
@@ -366,7 +387,7 @@ export const products: ProductData[] = [
     ingredients: "Beta Glucans + Olive Leaf + Aloe Vera + Amalaki + Amino Acids",
     flavor: { en: "Mint", es: "Menta" }, format: "Display 28 x 5g",
     priceUS: 55.0, priceGT: 374.99, currencyUS: "USD", currencyGT: "GTQ",
-    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3115967",
+    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3236635",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3116008",
     image: "/images/products/vera-plus.webp", gradient: "from-teal-300 to-cyan-500",
     countries: ["US", "GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
@@ -412,7 +433,7 @@ export const products: ProductData[] = [
     ingredients: "Green Tea + Black Tea + Red Tea + Raspberry Ketones + Garcinia Cambogia + L-Carnitine + Green Coffee + Alpha Lipoic Acid + Vitamin B6 + Chromium",
     flavor: { en: "Lemon Tea", es: "Té de Limón" }, format: "Box 28 x 5g",
     priceUS: 44.0, priceGT: 310.0, currencyUS: "USD", currencyGT: "GTQ",
-    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3109250",
+    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3236643",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3109275",
     image: "/images/products/thermo-t3.webp", gradient: "from-orange-400 to-red-500",
     countries: ["US", "GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
@@ -433,7 +454,7 @@ export const products: ProductData[] = [
     ingredients: "Soluble Fibers (Yacon + Acacia + Chicory Inulin + Apple Pectin) + Purslane + Cinnamon + Green Tea + Chromium",
     flavor: { en: "Apple Cinnamon", es: "Manzana Canela" }, format: "Display 28 x 5g",
     priceUS: 44.0, priceGT: 310.0, currencyUS: "USD", currencyGT: "GTQ",
-    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3109267",
+    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3236641",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3109274",
     image: "/images/products/nocarb-t.webp", gradient: "from-yellow-300 to-amber-500",
     countries: ["US", "GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
@@ -647,8 +668,8 @@ export const products: ProductData[] = [
     ingredients: "Optimized Bioactive Collagen Peptides + Coenzyme Q10 + Sesbania (Natural Biotin) + Super Exotic Fruits (Vitamins C & E) + Zinc",
     flavor: { en: "Super Exotic Fruit", es: "Super Frutas Exóticas" }, format: "Box 28 x 5g",
     priceUS: 55.0, priceGT: 375.0, currencyUS: "USD", currencyGT: "GTQ",
-    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3115887",
-    paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3116005",
+    paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3236639",
+    paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3236634",
     image: "/images/products/beauty-in.webp", gradient: "from-pink-300 to-purple-400",
     countries: ["US", "GT"], isSeasonal: false, isSeasonalActive: false, isCombo: false,
     tags: ["collagen", "beauty", "skin", "hair", "nails", "antiage", "enhancing"],
@@ -1117,7 +1138,7 @@ export const products: ProductData[] = [
     paymentLinkUS: "",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3116017",
     image: "/images/products/fathers-day-combo.webp", gradient: "from-blue-500 to-indigo-600",
-    countries: ["GT"], isSeasonal: true, isSeasonalActive: true, isCombo: true,
+    countries: ["GT"], isSeasonal: true, isSeasonalActive: false, isCombo: true,
     tags: ["seasonal", "fathers-day", "combo", "gift"],
   },
   {
@@ -1132,7 +1153,7 @@ export const products: ProductData[] = [
     paymentLinkUS: "",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3116022",
     image: "/images/products/fathers-day-sport.webp", gradient: "from-red-500 to-orange-600",
-    countries: ["GT"], isSeasonal: true, isSeasonalActive: true, isCombo: true,
+    countries: ["GT"], isSeasonal: true, isSeasonalActive: false, isCombo: true,
     tags: ["seasonal", "fathers-day", "combo", "sport", "gift"],
   },
   {
@@ -1147,7 +1168,7 @@ export const products: ProductData[] = [
     paymentLinkUS: "",
     paymentLinkGT: "https://tiendafuxion.com/storelt/vidaflow/3116024",
     image: "/images/products/fathers-day-mental.webp", gradient: "from-indigo-500 to-blue-600",
-    countries: ["GT"], isSeasonal: true, isSeasonalActive: true, isCombo: true,
+    countries: ["GT"], isSeasonal: true, isSeasonalActive: false, isCombo: true,
     tags: ["seasonal", "fathers-day", "combo", "mental", "gift"],
   },
   {
@@ -1162,7 +1183,7 @@ export const products: ProductData[] = [
     paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3115969",
     paymentLinkGT: "",
     image: "/images/products/fathers-day-on-off.webp", gradient: "from-cyan-500 to-blue-600",
-    countries: ["US"], isSeasonal: true, isSeasonalActive: true, isCombo: true,
+    countries: ["US"], isSeasonal: true, isSeasonalActive: false, isCombo: true,
     tags: ["seasonal", "fathers-day", "combo", "mental", "gift"],
   },
   {
@@ -1177,7 +1198,7 @@ export const products: ProductData[] = [
     paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3115971",
     paymentLinkGT: "",
     image: "/images/products/fathers-day-protein.webp", gradient: "from-amber-700 to-red-600",
-    countries: ["US"], isSeasonal: true, isSeasonalActive: true, isCombo: true,
+    countries: ["US"], isSeasonal: true, isSeasonalActive: false, isCombo: true,
     tags: ["seasonal", "fathers-day", "combo", "sport", "gift", "shaker"],
   },
   {
@@ -1192,7 +1213,7 @@ export const products: ProductData[] = [
     paymentLinkUS: "https://tiendafuxion.com/storelt/vidaflow/3115973",
     paymentLinkGT: "",
     image: "/images/products/fathers-day-detox.webp", gradient: "from-green-500 to-emerald-600",
-    countries: ["US"], isSeasonal: true, isSeasonalActive: true, isCombo: true,
+    countries: ["US"], isSeasonal: true, isSeasonalActive: false, isCombo: true,
     tags: ["seasonal", "fathers-day", "combo", "detox", "gift"],
   },
 ];
@@ -1210,7 +1231,7 @@ export function getVisibleProducts(country?: CountryCode): ProductData[] {
 }
 
 export function getProductBySlug(slug: string): ProductData | undefined {
-  return products.find((p) => p.slug === slug);
+  return getVisibleProducts().find((p) => p.slug === slug);
 }
 
 export function getProductsByCategory(category: ProductCategory, country?: CountryCode): ProductData[] {

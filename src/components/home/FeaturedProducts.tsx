@@ -14,7 +14,7 @@ export default function FeaturedProducts() {
   const featured = useMemo(() => {
     const all = getVisibleProducts(country);
     // Pinned best sellers; fall back to others if a pick is unavailable in the country
-    const picks = ["flora-liv", "thermo-t3", "vita-xtra-t", "beauty-in"];
+    const picks = ["flora-liv", "thermo-t3", "vita-xtra-t", "vitaenergia", "beauty-in"];
     const result = picks
       .map((slug) => all.find((p) => p.slug === slug))
       .filter(Boolean);

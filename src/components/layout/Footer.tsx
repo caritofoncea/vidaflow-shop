@@ -102,9 +102,9 @@ export default function Footer() {
             <h3 className="text-white font-semibold mb-4">{t.footer.support}</h3>
             <ul className="space-y-3">
               <li><Link href={localePath("/#faq")} className="text-sm hover:text-emerald-400 transition-colors">{t.footer.faqLink}</Link></li>
-              <li><a href="#" className="text-sm hover:text-emerald-400 transition-colors">{t.footer.shippingPolicy}</a></li>
-              <li><a href="#" className="text-sm hover:text-emerald-400 transition-colors">{t.footer.returnPolicy}</a></li>
-              <li><a href="#" className="text-sm hover:text-emerald-400 transition-colors">{t.footer.privacyPolicy}</a></li>
+              <li><Link href={localePath("/policies#shipping")} className="text-sm hover:text-emerald-400 transition-colors">{t.footer.shippingPolicy}</Link></li>
+              <li><Link href={localePath("/policies#returns")} className="text-sm hover:text-emerald-400 transition-colors">{t.footer.returnPolicy}</Link></li>
+              <li><Link href={localePath("/policies#privacy")} className="text-sm hover:text-emerald-400 transition-colors">{t.footer.privacyPolicy}</Link></li>
             </ul>
           </div>
 

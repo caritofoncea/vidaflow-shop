@@ -72,7 +72,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -85,7 +85,7 @@ export default function Header() {
           </nav>
 
           {/* Right side */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-2">
             {/* Country Selector */}
             <div className="relative">
               <button
@@ -151,15 +151,14 @@ export default function Header() {
               className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-full transition-all hover:shadow-lg hover:shadow-emerald-200"
             >
               <MessageCircle className="w-4 h-4" />
-              <span className="hidden xl:inline">{t.nav.talkWhatsApp}</span>
-              <span className="xl:hidden">WhatsApp</span>
+              <span>WhatsApp</span>
             </a>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100"
+            className="xl:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -168,7 +167,7 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-stone-200">
+        <div className="xl:hidden bg-white border-t border-stone-200">
           <div className="max-w-7xl mx-auto px-4 py-4 space-y-1">
             {navLinks.map((link) => (
               <Link

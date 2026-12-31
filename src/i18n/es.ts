@@ -209,7 +209,7 @@ export const es: TranslationKeys = {
       {
         question: "¿Cómo pido productos VidaFlow?",
         answer:
-          "Puedes pedir directamente a través de nuestro sitio web o contactarnos por WhatsApp para asistencia personalizada. Nuestro equipo está feliz de ayudarte a elegir los productos correctos para tus metas.",
+          "Si quieres un solo producto, toca Comprar. Si quieres varios, toca Agregar al pedido en cada uno y envíanos la lista por WhatsApp: te mandamos un solo enlace de pago con todo. Nuestro equipo está feliz de ayudarte a elegir los productos correctos para tus metas.",
       },
       {
         question: "¿Hacen envíos internacionales?",
@@ -219,7 +219,7 @@ export const es: TranslationKeys = {
       {
         question: "¿Cuál es la política de devoluciones de VidaFlow?",
         answer:
-          "Ofrecemos una garantía de satisfacción de 30 días. Si no estás completamente satisfecho con tu compra, contáctanos por WhatsApp o email para una devolución o cambio sin complicaciones.",
+          "Los cambios y devoluciones los gestiona Fuxion según su política oficial. Si tu producto tiene un defecto de fábrica, puedes reclamar hasta 30 días después de recibirlo; si hubo un error en la entrega, hasta 2 días. Escríbenos por WhatsApp y te orientamos.",
       },
       {
         question: "¿Los productos VidaFlow son libres de gluten y veganos?",
@@ -262,7 +262,7 @@ export const es: TranslationKeys = {
     title: "Nuestros Productos",
     subtitle: "Soluciones premium de bienestar para cada dimensión de tu salud.",
     filterAll: "Todos",
-    addToCart: "Agregar al Carrito",
+    addToCart: "Agregar al pedido",
     orderWhatsApp: "Pedir por WhatsApp",
     benefits: "Beneficios",
     ingredients: "Ingredientes",
