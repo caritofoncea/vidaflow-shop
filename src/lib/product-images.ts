@@ -112,11 +112,9 @@ export const productImagesByCountry: Record<string, Partial<Record<"US" | "GT", 
 export const categoryFallbacks: Record<string, string> = {
   cleansing: `${P}/obalance.webp`,
   energy:    `${P}/vita-xtra-t.webp`,
-  nutrition: `${P}/biopro-tect.webp`,
   immune:    `${P}/vera-plus.webp`,
   weight:    `${P}/thermo-t3.webp`,
   antiage:   `${P}/beauty-in.webp`,
-  mental:    `${P}/no-stress.webp`,
   sport:     `${P}/pre-sport.webp`,
   combo:     `${P}/10-14-pack.webp`,
 };

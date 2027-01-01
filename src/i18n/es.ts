@@ -70,36 +70,12 @@ export const es: TranslationKeys = {
   categories: {
     title: "Encuentra Tu Rutina",
     subtitle: "Explora por meta y arma un ritual diario simple que se adapte a tu vida.",
-    antiAge: {
-      title: "Belleza y Anti-Edad",
-      description:
-        "Bebidas con colágeno y antioxidantes para apoyar una piel radiante, cabello y vitalidad juvenil.",
-    },
-    immune: {
-      title: "Soporte Inmune",
-      description:
-        "Apoyo diario para las defensas naturales de tu cuerpo, con el poder de las plantas y los antioxidantes.",
-    },
-    detox: {
-      title: "Limpieza y Digestión",
-      description:
-        "Fibra, probióticos y verdes para ayudar a que tu digestión se sienta ligera, equilibrada y regular.",
-    },
-    weightManagement: {
-      title: "Peso y Figura",
-      description:
-        "Apoyo metabólico y de control de apetito para ayudarte a alcanzar tus metas, de forma simple.",
-    },
-    mentalPerformance: {
-      title: "Enfoque y Calma",
-      description:
-        "Bebidas para ayudarte a enfocarte y estar alerta de día, y relajarte de noche.",
-    },
-    otherSolutions: {
-      title: "Energía y Sport",
-      description:
-        "Apoyo de energía natural y rendimiento para días activos, entrenamientos y recuperación.",
-    },
+    cleansing: "Fibra, probióticos y verdes para ayudar a que tu digestión se sienta ligera, equilibrada y regular.",
+    energy: "Bebidas para apoyar tu energía y enfoque de día, y ayudarte a relajarte de noche.",
+    weight: "Apoyo metabólico y de control de apetito para ayudarte a alcanzar tus metas, de forma simple.",
+    antiage: "Colágeno, antioxidantes y plantas para apoyar tu piel y tu bienestar diario.",
+    immune: "Nutrición diaria y apoyo para las defensas naturales de tu cuerpo.",
+    sport: "Apoyo de rendimiento y recuperación para días activos y entrenamientos.",
     learnMore: "Explorar",
   },
   featured: {

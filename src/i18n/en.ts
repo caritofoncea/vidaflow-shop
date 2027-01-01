@@ -68,36 +68,12 @@ export const en = {
   categories: {
     title: "Find Your Routine",
     subtitle: "Browse by goal and build a simple daily ritual that fits your life.",
-    antiAge: {
-      title: "Beauty & Anti-Age",
-      description:
-        "Collagen and antioxidant drinks to support radiant skin, hair, and youthful vitality.",
-    },
-    immune: {
-      title: "Immune Support",
-      description:
-        "Everyday support for your body's natural defenses, powered by plants and antioxidants.",
-    },
-    detox: {
-      title: "Cleanse & Digestion",
-      description:
-        "Fiber, probiotics, and greens to help your digestion feel light, balanced, and regular.",
-    },
-    weightManagement: {
-      title: "Weight & Shape",
-      description:
-        "Metabolism and appetite support to help you reach your goals — the simple way.",
-    },
-    mentalPerformance: {
-      title: "Focus & Calm",
-      description:
-        "Drinks to help you focus and stay alert by day, then relax and unwind by night.",
-    },
-    otherSolutions: {
-      title: "Energy & Sport",
-      description:
-        "Natural energy and performance support for active days, workouts, and recovery.",
-    },
+    cleansing: "Fiber, probiotics, and greens to help your digestion feel light, balanced, and regular.",
+    energy: "Drinks to help you feel energized and focused by day, then relax and unwind by night.",
+    weight: "Metabolism and appetite support to help you reach your goals — the simple way.",
+    antiage: "Collagen, antioxidants, and botanicals to support your skin and everyday wellness.",
+    immune: "Everyday nutrition and support for your body's natural defenses.",
+    sport: "Performance and recovery support for active days and workouts.",
     learnMore: "Explore",
   },
   featured: {

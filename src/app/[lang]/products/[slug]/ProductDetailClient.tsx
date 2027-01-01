@@ -137,14 +137,6 @@ export default function ProductDetailPage() {
               <span className="text-xs font-semibold text-emerald-600 uppercase tracking-wider">
                 {cat[locale]}
               </span>
-              <span className="text-stone-300">|</span>
-              <span className="text-xs text-stone-400 uppercase tracking-wider">
-                {product.productLine === "core"
-                  ? locale === "es" ? "Sistema Base" : "Base System"
-                  : product.productLine === "combo"
-                    ? locale === "es" ? "Combo" : "Combo Pack"
-                    : locale === "es" ? "Línea Potenciadora" : "Enhancing Line"}
-              </span>
             </div>
 
             {/* Slogan */}

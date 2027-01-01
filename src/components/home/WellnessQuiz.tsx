@@ -13,7 +13,7 @@ const meta: Record<string, { gradient: string; href: string }> = {
   digestion: { gradient: "from-lime-400 to-green-600", href: "/products?category=cleansing" },
   weight: { gradient: "from-rose-400 to-pink-600", href: "/products?category=weight" },
   beauty: { gradient: "from-violet-400 to-purple-600", href: "/products?category=antiage" },
-  stress: { gradient: "from-blue-400 to-indigo-600", href: "/products?category=mental" },
+  stress: { gradient: "from-blue-400 to-indigo-600", href: "/products?category=energy" },
 };
 
 export default function WellnessQuiz() {

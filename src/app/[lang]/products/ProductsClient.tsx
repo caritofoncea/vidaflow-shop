@@ -7,7 +7,7 @@ import {
   getVisibleProducts,
   getSeasonalProducts,
   categoryMeta,
-  categoryGroups,
+  allCategories,
   type ProductCategory,
 } from "@/lib/products";
 import ProductCard from "@/components/products/ProductCard";
@@ -16,11 +16,9 @@ import {
   MessageCircle,
   Droplets,
   Zap,
-  Sprout,
   ShieldPlus,
   Scale,
   Sparkles,
-  Brain,
   Dumbbell,
   Package,
   X,
@@ -34,11 +32,9 @@ import { cn } from "@/lib/utils";
 const iconMap: Record<string, React.ElementType> = {
   droplets: Droplets,
   zap: Zap,
-  sprout: Sprout,
   shieldPlus: ShieldPlus,
   scale: Scale,
   sparkles: Sparkles,
-  brain: Brain,
   dumbbell: Dumbbell,
   package: Package,
 };
@@ -254,54 +250,38 @@ function ProductsPageInner() {
             </span>
           </button>
 
-          {/* Groups — full grid (everything visible, nothing hidden off-screen) */}
-          <div className="space-y-6">
-            {categoryGroups.map((group) => {
-              const groupCats = group.categories.filter((c) => (counts[c] || 0) > 0);
-              if (groupCats.length === 0) return null;
+          {/* Full grid (everything visible, nothing hidden off-screen) */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+            {allCategories.filter((c) => counts[c]).map((catKey) => {
+              const meta = categoryMeta[catKey];
+              const Icon = iconMap[meta.icon];
+              const isActive = activeCategory === catKey;
               return (
-                <div key={group.key}>
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="text-[11px] font-bold text-stone-400 uppercase tracking-widest whitespace-nowrap">
-                      {group.label[locale]}
+                <button
+                  key={catKey}
+                  onClick={() => setActiveCategory(isActive ? "all" : catKey)}
+                  className={cn(
+                    "group/cat flex items-center gap-3 p-2.5 rounded-2xl text-left transition-all min-h-[60px]",
+                    isActive
+                      ? `bg-gradient-to-br ${meta.gradient} text-white shadow-lg ring-2 ring-offset-1 ring-stone-200`
+                      : "bg-white text-stone-700 border border-stone-200 hover:border-stone-300 hover:shadow-md"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "flex items-center justify-center w-10 h-10 rounded-xl flex-shrink-0 transition-transform group-hover/cat:scale-105",
+                      isActive ? "bg-white/20" : `bg-gradient-to-br ${meta.gradient}`
+                    )}
+                  >
+                    {Icon && <Icon className="w-5 h-5 text-white" />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold leading-tight">{meta[locale]}</span>
+                    <span className={cn("block text-xs", isActive ? "text-white/75" : "text-stone-400")}>
+                      {counts[catKey] || 0} {locale === "es" ? "productos" : "products"}
                     </span>
-                    <span className="h-px flex-1 bg-stone-200/70" />
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
-                    {groupCats.map((catKey) => {
-                      const meta = categoryMeta[catKey];
-                      const Icon = iconMap[meta.icon];
-                      const isActive = activeCategory === catKey;
-                      return (
-                        <button
-                          key={catKey}
-                          onClick={() => setActiveCategory(isActive ? "all" : catKey)}
-                          className={cn(
-                            "group/cat flex items-center gap-3 p-2.5 rounded-2xl text-left transition-all min-h-[60px]",
-                            isActive
-                              ? `bg-gradient-to-br ${meta.gradient} text-white shadow-lg ring-2 ring-offset-1 ring-stone-200`
-                              : "bg-white text-stone-700 border border-stone-200 hover:border-stone-300 hover:shadow-md"
-                          )}
-                        >
-                          <span
-                            className={cn(
-                              "flex items-center justify-center w-10 h-10 rounded-xl flex-shrink-0 transition-transform group-hover/cat:scale-105",
-                              isActive ? "bg-white/20" : `bg-gradient-to-br ${meta.gradient}`
-                            )}
-                          >
-                            {Icon && <Icon className="w-5 h-5 text-white" />}
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-sm font-semibold leading-tight">{meta[locale]}</span>
-                            <span className={cn("block text-xs", isActive ? "text-white/75" : "text-stone-400")}>
-                              {counts[catKey] || 0} {locale === "es" ? "productos" : "products"}
-                            </span>
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                  </span>
+                </button>
               );
             })}
           </div>

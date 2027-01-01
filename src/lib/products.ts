@@ -28,7 +28,6 @@ export interface ProductData {
   slug: string;
   name: { en: string; es: string };
   category: ProductCategory;
-  productLine: ProductLine;
   shortDescription: { en: string; es: string };
   benefits: { en: string[]; es: string[] };
   ingredients: string;
@@ -52,56 +51,26 @@ export interface ProductData {
 export type ProductCategory =
   | "cleansing"
   | "energy"
-  | "nutrition"
   | "immune"
   | "weight"
   | "antiage"
-  | "mental"
   | "sport"
   | "combo";
 
-export type ProductLine = "core" | "enhancing" | "combo";
 export type CountryCode = "GT" | "US";
 
 export const categoryMeta: Record<
   ProductCategory,
   { en: string; es: string; icon: string; gradient: string }
 > = {
-  cleansing: { en: "Detox & Cleansing", es: "Detox y Limpieza", icon: "droplets", gradient: "from-lime-400 to-green-600" },
-  energy: { en: "Energy & Revitalization", es: "Energía y Revitalización", icon: "zap", gradient: "from-amber-400 to-orange-500" },
-  nutrition: { en: "Nutrition & Regeneration", es: "Nutrición y Regeneración", icon: "sprout", gradient: "from-emerald-400 to-teal-600" },
-  immune: { en: "Immune Support", es: "Soporte Inmune", icon: "shieldPlus", gradient: "from-blue-400 to-cyan-600" },
+  cleansing: { en: "Digestion & Cleanse", es: "Digestión y Limpieza", icon: "droplets", gradient: "from-lime-400 to-green-600" },
+  energy: { en: "Energy & Mind", es: "Energía y Mente", icon: "zap", gradient: "from-amber-400 to-orange-500" },
   weight: { en: "Weight Management", es: "Control de Peso", icon: "scale", gradient: "from-rose-400 to-pink-600" },
-  antiage: { en: "Anti-Age", es: "Anti-Edad", icon: "sparkles", gradient: "from-violet-400 to-purple-600" },
-  mental: { en: "Mental Stamina", es: "Rendimiento Mental", icon: "brain", gradient: "from-indigo-400 to-blue-600" },
-  sport: { en: "Sport Performance", es: "Rendimiento Deportivo", icon: "dumbbell", gradient: "from-red-400 to-orange-600" },
+  antiage: { en: "Beauty & Wellness", es: "Belleza y Bienestar", icon: "sparkles", gradient: "from-violet-400 to-purple-600" },
+  immune: { en: "Immunity & Nutrition", es: "Defensas y Nutrición", icon: "shieldPlus", gradient: "from-blue-400 to-cyan-600" },
+  sport: { en: "Sport", es: "Deporte", icon: "dumbbell", gradient: "from-red-400 to-orange-600" },
   combo: { en: "Combos & Packs", es: "Combos y Packs", icon: "package", gradient: "from-emerald-500 to-teal-700" },
 };
-
-// Umbrella groups mirroring the official Fuxion "ÍNDICE" taxonomy
-// (Sistema Base / Líneas Potenciadoras / Combos). Each product already sits in
-// the right category — these groups simply organize the categories for nav.
-export const categoryGroups: {
-  key: ProductLine;
-  label: { en: string; es: string };
-  categories: ProductCategory[];
-}[] = [
-  {
-    key: "core",
-    label: { en: "Base System", es: "Sistema Base" },
-    categories: ["cleansing", "nutrition", "energy"],
-  },
-  {
-    key: "enhancing",
-    label: { en: "Enhancing Lines", es: "Líneas Potenciadoras" },
-    categories: ["immune", "weight", "antiage", "mental", "sport"],
-  },
-  {
-    key: "combo",
-    label: { en: "Combos & Packs", es: "Combos y Packs" },
-    categories: ["combo"],
-  },
-];
 
 export const products: ProductData[] = [
   // ═══════════════════════════════════════════════════════════════
@@ -110,7 +79,7 @@ export const products: ProductData[] = [
   {
     id: "flora-liv", slug: "flora-liv",
     name: { en: "Flora Liv", es: "Flora Liv" },
-    category: "cleansing", productLine: "core",
+    category: "cleansing",
     shortDescription: {
       en: "Probiotic cultures with prebiotic fiber to help recover and balance intestinal flora for better nutrient absorption.",
       es: "Cultivos probióticos con fibra prebiótica para ayudar a recuperar y equilibrar la flora intestinal.",
@@ -132,7 +101,7 @@ export const products: ProductData[] = [
   {
     id: "liquid-fiber", slug: "liquid-fiber",
     name: { en: "Liquid Fiber", es: "Liquid Fiber" },
-    category: "cleansing", productLine: "core",
+    category: "cleansing",
     shortDescription: {
       en: "Soluble fiber and micronutrients that nourish intestinal flora and promote digestive health naturally.",
       es: "Fibra soluble y micronutrientes que nutren la flora intestinal y promueven la salud digestiva de forma natural.",
@@ -153,7 +122,7 @@ export const products: ProductData[] = [
   {
     id: "prunex1", slug: "prunex1",
     name: { en: "Prunex 1", es: "Prunex 1" },
-    category: "cleansing", productLine: "core",
+    category: "cleansing",
     shortDescription: {
       en: "Herbal tea with soluble fiber and prune extract to support comfortable intestinal transit.",
       es: "Té herbal con fibra soluble y extracto de ciruela para apoyar un tránsito intestinal cómodo.",
@@ -174,7 +143,7 @@ export const products: ProductData[] = [
   {
     id: "obalance", slug: "obalance",
     name: { en: "Alpha Balance", es: "Alpha Balance" },
-    category: "cleansing", productLine: "core",
+    category: "cleansing",
     shortDescription: {
       en: "Alkalizing green drink with chlorophyll-rich vegetables to promote body cleansing and pH balance.",
       es: "Bebida verde alcalinizante con vegetales ricos en clorofila para promover la limpieza corporal y el equilibrio del pH.",
@@ -195,7 +164,7 @@ export const products: ProductData[] = [
   {
     id: "berry-balance", slug: "berry-balance",
     name: { en: "Berry Balance", es: "Berry Balance" },
-    category: "cleansing", productLine: "core",
+    category: "antiage",
     shortDescription: {
       en: "Berries concentrate with cranberry and probiotics to help care for urinary system health naturally.",
       es: "Concentrado de berries con arándano y probióticos para cuidar la salud del sistema urinario de forma natural.",
@@ -216,7 +185,7 @@ export const products: ProductData[] = [
   {
     id: "rexet", slug: "rexet",
     name: { en: "Rexet", es: "Rexet" },
-    category: "cleansing", productLine: "core",
+    category: "cleansing",
     shortDescription: {
       en: "Effervescent drink with plant extracts to support liver function and promote the body's natural detox processes.",
       es: "Bebida efervescente con extractos vegetales para apoyar la función hepática y los procesos naturales de desintoxicación.",
@@ -237,7 +206,7 @@ export const products: ProductData[] = [
   {
     id: "probix", slug: "probix",
     name: { en: "Probix", es: "Probix" },
-    category: "cleansing", productLine: "core",
+    category: "cleansing",
     shortDescription: {
       en: "Postbiotic supplement to support gut health with next-generation digestive wellness technology.",
       es: "Suplemento postbiótico para apoyar la salud intestinal con tecnología de bienestar digestivo de nueva generación.",
@@ -262,7 +231,7 @@ export const products: ProductData[] = [
   {
     id: "biopro-tect", slug: "biopro-tect",
     name: { en: "BioPro+ Tect", es: "BioPro+ Tect" },
-    category: "nutrition", productLine: "core",
+    category: "immune",
     shortDescription: {
       en: "Premium protein shake with patented Bioprotein+ Colostrum to support the body's natural defense system.",
       es: "Batido de proteína premium con Bioproteína+ Calostro patentada para apoyar el sistema de defensa natural del cuerpo.",
@@ -283,7 +252,7 @@ export const products: ProductData[] = [
   {
     id: "protein-active", slug: "protein-active",
     name: { en: "Protein Active", es: "Protein Active" },
-    category: "nutrition", productLine: "core",
+    category: "immune",
     shortDescription: {
       en: "100% plant-based protein with patented Bioprotein Active® from germinated quinoa and algae for advanced daily nutrition.",
       es: "Proteína 100% vegetal con Bioproteína Active® patentada de quinoa germinada y algas para nutrición diaria avanzada.",
@@ -308,7 +277,7 @@ export const products: ProductData[] = [
   {
     id: "vita-xtra-t", slug: "vita-xtra-t",
     name: { en: "Vita Xtra T+", es: "Vita Xtra T+" },
-    category: "energy", productLine: "core",
+    category: "energy",
     shortDescription: {
       en: "Functional antioxidant and energizing drink made from Amazonian Guayusa, Green Tea, and superfruits.",
       es: "Bebida funcional antioxidante y energizante hecha de Guayusa amazónica, Té Verde y superfrutas.",
@@ -329,7 +298,7 @@ export const products: ProductData[] = [
   {
     id: "vitaenergia", slug: "vitaenergia",
     name: { en: "VitaEnergía", es: "VitaEnergía" },
-    category: "energy", productLine: "core",
+    category: "energy",
     shortDescription: {
       en: "Nutritious multivitamin drink full of minerals, with a delicious purple corn refresher flavor.",
       es: "Bebida nutritiva multivitamínica llena de minerales, con delicioso sabor a refresco de maíz morado.",
@@ -350,7 +319,7 @@ export const products: ProductData[] = [
   {
     id: "nutraday", slug: "nutraday",
     name: { en: "Nutraday", es: "Nutraday" },
-    category: "energy", productLine: "core",
+    category: "immune",
     shortDescription: {
       en: "Daily micronutrient drink with Moringa, 12 vitamins and 5 organic minerals for the whole family.",
       es: "Bebida diaria de micronutrientes con Moringa, 12 vitaminas y 5 minerales orgánicos para toda la familia.",
@@ -375,7 +344,7 @@ export const products: ProductData[] = [
   {
     id: "vera-plus", slug: "vera-plus",
     name: { en: "Vera+", es: "Vera+" },
-    category: "immune", productLine: "enhancing",
+    category: "immune",
     shortDescription: {
       en: "Herbal combination with Beta Glucans and Aloe Vera to strengthen and modulate the immune system.",
       es: "Combinación herbal con Beta Glucanos y Aloe Vera para fortalecer y modular el sistema inmune.",
@@ -396,7 +365,7 @@ export const products: ProductData[] = [
   {
     id: "ganomas-cappuccino", slug: "ganomas-cappuccino",
     name: { en: "Ganomas Cappuccino", es: "Gano+ Cappuccino" },
-    category: "immune", productLine: "enhancing",
+    category: "immune",
     shortDescription: {
       en: "Cappuccino coffee with Ganoderma Lucidum (Reishi) extract — used ancestrally as the secret of longevity.",
       es: "Café cappuccino con extracto de Ganoderma Lucidum (Reishi) — usado ancestralmente como el secreto de la longevidad.",
@@ -421,7 +390,7 @@ export const products: ProductData[] = [
   {
     id: "thermo-t3", slug: "thermo-t3",
     name: { en: "Thermo T3", es: "Thermo T3" },
-    category: "weight", productLine: "enhancing",
+    category: "weight",
     shortDescription: {
       en: "A thermogenic blend of three teas, amino acids, and fruit extracts designed to support healthy fat metabolism.",
       es: "Una mezcla termogénica de tres tés, aminoácidos y extractos de frutas diseñada para apoyar el metabolismo de grasas.",
@@ -442,7 +411,7 @@ export const products: ProductData[] = [
   {
     id: "nocarb-t", slug: "nocarb-t",
     name: { en: "NoCarb-T", es: "NoCarb-T" },
-    category: "weight", productLine: "enhancing",
+    category: "weight",
     shortDescription: {
       en: "Soluble fiber formula designed to support healthy carbohydrate management and blood glucose levels.",
       es: "Fórmula de fibra soluble diseñada para apoyar el manejo saludable de carbohidratos y niveles de glucosa.",
@@ -463,7 +432,7 @@ export const products: ProductData[] = [
   {
     id: "cafe-fit", slug: "cafe-fit",
     name: { en: "Café & Café Fit", es: "Café & Café Fit" },
-    category: "weight", productLine: "enhancing",
+    category: "weight",
     shortDescription: {
       en: "Gourmet coffee with Svetol® green coffee extract to support appetite control and weight management.",
       es: "Café gourmet con extracto de café verde Svetol® para apoyar el control del apetito y manejo de peso.",
@@ -484,7 +453,7 @@ export const products: ProductData[] = [
   {
     id: "cafe-fit-cappuccino", slug: "cafe-fit-cappuccino",
     name: { en: "Café & Café Fit Cappuccino", es: "Café & Café Fit Cappuccino" },
-    category: "weight", productLine: "enhancing",
+    category: "weight",
     shortDescription: {
       en: "Cappuccino version of our gourmet green coffee blend for weight management support with a creamy twist.",
       es: "Versión cappuccino de nuestra mezcla gourmet de café verde para apoyo en el manejo de peso con un toque cremoso.",
@@ -505,7 +474,7 @@ export const products: ProductData[] = [
   {
     id: "chocolate-fit", slug: "chocolate-fit",
     name: { en: "Chocolate Fit", es: "Chocolate Fit" },
-    category: "weight", productLine: "enhancing",
+    category: "weight",
     shortDescription: {
       en: "Dark Amazon chocolate drink with green coffee and CLA to support fat metabolism and reduce cravings.",
       es: "Bebida de chocolate amazónico con café verde y CLA para apoyar el metabolismo de grasas y reducir antojos.",
@@ -526,7 +495,7 @@ export const products: ProductData[] = [
   {
     id: "biopro-fit", slug: "biopro-fit",
     name: { en: "BioPro+ Fit", es: "BioPro+ Fit" },
-    category: "weight", productLine: "enhancing",
+    category: "weight",
     shortDescription: {
       en: "Protein shake with Prolibra® to support weight management while maintaining lean muscle mass.",
       es: "Batido de proteína con Prolibra® para apoyar el manejo de peso mientras se mantiene masa muscular magra.",
@@ -547,7 +516,7 @@ export const products: ProductData[] = [
   {
     id: "protein-active-fit", slug: "protein-active-fit",
     name: { en: "Protein Active Fit", es: "Protein Active Fit" },
-    category: "weight", productLine: "enhancing",
+    category: "weight",
     shortDescription: {
       en: "100% plant-based active protein enhanced with L-Carnitine and Malabar Tamarind for weight and muscle toning support.",
       es: "Proteína activa 100% vegetal mejorada con L-Carnitina y Tamarindo Malabar para apoyo de peso y tono muscular.",
@@ -572,7 +541,7 @@ export const products: ProductData[] = [
   {
     id: "probal", slug: "probal",
     name: { en: "Probal", es: "Probal" },
-    category: "antiage", productLine: "enhancing",
+    category: "antiage",
     shortDescription: {
       en: "Herbal tea with amino acids and plant extracts to support women's hormonal balance and wellbeing.",
       es: "Té herbal con aminoácidos y extractos vegetales para apoyar el equilibrio hormonal y bienestar de la mujer.",
@@ -593,7 +562,7 @@ export const products: ProductData[] = [
   {
     id: "passion", slug: "passion",
     name: { en: "Passion", es: "Passion" },
-    category: "antiage", productLine: "enhancing",
+    category: "energy",
     shortDescription: {
       en: "Plant extracts with amino acids, Royal Jelly, and Maca to support energy, stamina, and vitality.",
       es: "Extractos vegetales con aminoácidos, Jalea Real y Maca para apoyar la energía, resistencia y vitalidad.",
@@ -614,7 +583,7 @@ export const products: ProductData[] = [
   {
     id: "youth-elixir", slug: "youth-elixir",
     name: { en: "Youth Elixir", es: "Youth Elixir" },
-    category: "antiage", productLine: "enhancing",
+    category: "antiage",
     shortDescription: {
       en: "Amino acids and antioxidants with Resveratrol and superfruits to support cellular vitality and youthful aging.",
       es: "Aminoácidos y antioxidantes con Resveratrol y superfrutas para apoyar la vitalidad celular y un envejecimiento saludable.",
@@ -635,7 +604,7 @@ export const products: ProductData[] = [
   {
     id: "golden-flx", slug: "golden-flx",
     name: { en: "Golden FLX", es: "Golden FLX" },
-    category: "antiage", productLine: "enhancing",
+    category: "antiage",
     shortDescription: {
       en: "Organic turmeric super extract with ginger and cardamom to support joint flexibility and mobility.",
       es: "Super extracto de cúrcuma orgánica con jengibre y cardamomo para apoyar la flexibilidad y movilidad articular.",
@@ -656,7 +625,7 @@ export const products: ProductData[] = [
   {
     id: "beauty-in", slug: "beauty-in",
     name: { en: "Beauty-In", es: "Beauty-In" },
-    category: "antiage", productLine: "enhancing",
+    category: "antiage",
     shortDescription: {
       en: "Optimized bioactive collagen peptides with CoQ10 to nourish skin from within for a radiant, youthful appearance.",
       es: "Péptidos de colágeno bioactivo optimizado con CoQ10 para nutrir la piel desde adentro.",
@@ -681,7 +650,7 @@ export const products: ProductData[] = [
   {
     id: "on", slug: "on",
     name: { en: "ON", es: "ON" },
-    category: "mental", productLine: "enhancing",
+    category: "energy",
     shortDescription: {
       en: "Functional drink with Taurine and Yerba Mate to support an active, alert mind and enhanced learning.",
       es: "Bebida funcional con Taurina y Yerba Mate para apoyar una mente activa, alerta y mejor aprendizaje.",
@@ -702,7 +671,7 @@ export const products: ProductData[] = [
   {
     id: "off", slug: "off",
     name: { en: "OFF", es: "OFF" },
-    category: "mental", productLine: "enhancing",
+    category: "energy",
     shortDescription: {
       en: "Essential amino acids and Ashwagandha to help maintain relaxation, focus, and calm without drowsiness.",
       es: "Aminoácidos esenciales y Ashwagandha para ayudar a mantener la relajación, enfoque y calma sin somnolencia.",
@@ -723,7 +692,7 @@ export const products: ProductData[] = [
   {
     id: "no-stress", slug: "no-stress",
     name: { en: "No Stress", es: "No Stress" },
-    category: "mental", productLine: "enhancing",
+    category: "energy",
     shortDescription: {
       en: "A calming formula designed to support stress management and promote a balanced, relaxed state of mind.",
       es: "Una fórmula calmante diseñada para apoyar el manejo del estrés y promover un estado mental equilibrado y relajado.",
@@ -748,7 +717,7 @@ export const products: ProductData[] = [
   {
     id: "pre-sport", slug: "pre-sport",
     name: { en: "Pre Sport Pro", es: "Pre Sport Pro" },
-    category: "sport", productLine: "enhancing",
+    category: "sport",
     shortDescription: {
       en: "Natural isotonic and energizing drink with Citrulline and Creatine to prepare the body for intense activity.",
       es: "Bebida isotónica y energizante natural con Citrulina y Creatina para preparar el cuerpo para actividad intensa.",
@@ -769,7 +738,7 @@ export const products: ProductData[] = [
   {
     id: "xtra-mile", slug: "xtra-mile",
     name: { en: "Xtra Mile Pro", es: "Xtra Mile Pro" },
-    category: "sport", productLine: "enhancing",
+    category: "sport",
     shortDescription: {
       en: "Palatinose®-based sustained energy formula with coconut water and electrolytes for endurance during exercise.",
       es: "Fórmula de energía sostenida basada en Palatinose® con agua de coco y electrolitos para resistencia.",
@@ -790,7 +759,7 @@ export const products: ProductData[] = [
   {
     id: "post-sport", slug: "post-sport",
     name: { en: "Post Sport Pro", es: "Post Sport Pro" },
-    category: "sport", productLine: "enhancing",
+    category: "sport",
     shortDescription: {
       en: "BCAAs, Glutamine, and coconut water antioxidants to support muscle recovery after intense exercise.",
       es: "BCAAs, Glutamina y antioxidantes de agua de coco para apoyar la recuperación muscular después del ejercicio.",
@@ -811,7 +780,7 @@ export const products: ProductData[] = [
   {
     id: "biopro-sport", slug: "biopro-sport",
     name: { en: "BioPro+ Sport Pro", es: "BioPro+ Sport Pro" },
-    category: "sport", productLine: "enhancing",
+    category: "sport",
     shortDescription: {
       en: "Protein shake with patented Actinos® peptides to support muscle nutrition, recovery, and performance.",
       es: "Batido de proteína con péptidos Actinos® patentados para apoyar la nutrición muscular y recuperación.",
@@ -832,7 +801,7 @@ export const products: ProductData[] = [
   {
     id: "protein-active-sport", slug: "protein-active-sport",
     name: { en: "Protein Active Sport Pro", es: "Protein Active Sport Pro" },
-    category: "sport", productLine: "enhancing",
+    category: "sport",
     shortDescription: {
       en: "100% plant-based sport protein with BCAAs and Glutamine for cell regeneration and muscle growth.",
       es: "Proteína deportiva 100% vegetal con BCAAs y Glutamina para regeneración celular y crecimiento muscular.",
@@ -857,7 +826,7 @@ export const products: ProductData[] = [
   {
     id: "10-14-pack", slug: "10-14-pack",
     name: { en: "10/14 Active Pack", es: "Pack 10/14 Active" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: {
       en: "Complete 14-day nutrition program for healthy weight management, muscle toning, and vitality.",
       es: "Programa de nutrición completo de 14 días para manejo saludable de peso, tonificación muscular y vitalidad.",
@@ -878,7 +847,7 @@ export const products: ProductData[] = [
   {
     id: "pack-5-14-gt", slug: "pack-5-14-gt",
     name: { en: "Pack 5|14 CL", es: "Pack 5|14 CL" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: {
       en: "Guatemala-exclusive cleansing and weight management pack for a structured 14-day wellness program.",
       es: "Pack exclusivo de Guatemala de limpieza y manejo de peso para un programa de bienestar estructurado de 14 días.",
@@ -899,7 +868,7 @@ export const products: ProductData[] = [
   {
     id: "forever-young-combo", slug: "forever-young-combo",
     name: { en: "Forever Young Combo", es: "Combo Forever Young" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Premium anti-aging combo for cellular rejuvenation, collagen support, and youthful vitality.", es: "Combo premium anti-edad para rejuvenecimiento celular, soporte de colágeno y vitalidad juvenil." },
     benefits: { en: ["Comprehensive anti-aging support", "Combines multiple cellular rejuvenation products", "Supports skin, joints, and overall vitality"], es: ["Soporte anti-edad integral", "Combina múltiples productos de rejuvenecimiento celular", "Apoya piel, articulaciones y vitalidad general"] },
     ingredients: "Assorted anti-age products",
@@ -914,7 +883,7 @@ export const products: ProductData[] = [
   {
     id: "natural-defense-combo", slug: "natural-defense-combo",
     name: { en: "Natural Defense Combo", es: "Combo Defensa Natural" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Immune-boosting combo to support your body's natural defense system year-round.", es: "Combo de refuerzo inmune para apoyar el sistema de defensa natural de tu cuerpo todo el año." },
     benefits: { en: ["Comprehensive immune support", "Combines defense-boosting products", "Year-round protection support"], es: ["Soporte inmune integral", "Combina productos de refuerzo defensivo", "Soporte de protección todo el año"] },
     ingredients: "Assorted immune support products",
@@ -929,7 +898,7 @@ export const products: ProductData[] = [
   {
     id: "sport-combo", slug: "sport-combo",
     name: { en: "Sport Combo", es: "Combo Sport" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Complete sport performance pack with pre, during, and post-workout nutrition support.", es: "Pack completo de rendimiento deportivo con nutrición pre, durante y post entrenamiento." },
     benefits: { en: ["Complete workout nutrition cycle", "Pre, during, and post-exercise support", "Muscle recovery and performance optimization"], es: ["Ciclo completo de nutrición deportiva", "Soporte pre, durante y post ejercicio", "Recuperación muscular y optimización del rendimiento"] },
     ingredients: "Assorted sport performance products",
@@ -944,7 +913,7 @@ export const products: ProductData[] = [
   {
     id: "full-power-combo", slug: "full-power-combo",
     name: { en: "Full Power Combo", es: "Combo Full Power" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "All-in-one energy and vitality combo for maximum daily performance and wellbeing.", es: "Combo todo-en-uno de energía y vitalidad para máximo rendimiento diario y bienestar." },
     benefits: { en: ["Maximum energy and vitality support", "Comprehensive daily performance combo", "Multiple products for total wellbeing"], es: ["Máximo soporte de energía y vitalidad", "Combo integral de rendimiento diario", "Múltiples productos para bienestar total"] },
     ingredients: "Assorted energy and vitality products",
@@ -959,7 +928,7 @@ export const products: ProductData[] = [
   {
     id: "vigor-combo", slug: "vigor-combo",
     name: { en: "Vigor Combo", es: "Combo Vigor" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Vitality and stamina combo to support energy, endurance, and overall vigor.", es: "Combo de vitalidad y resistencia para apoyar energía, aguante y vigor general." },
     benefits: { en: ["Supports energy and stamina", "Promotes endurance and vigor", "Combined vitality products"], es: ["Apoya energía y resistencia", "Promueve aguante y vigor", "Productos de vitalidad combinados"] },
     ingredients: "Assorted vitality products",
@@ -974,7 +943,7 @@ export const products: ProductData[] = [
   {
     id: "weight-control-combo-1", slug: "weight-control-combo-1",
     name: { en: "Weight Control Combo #1", es: "Combo Control de Peso #1" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Protein, thermogenic, and carb-support combo for structured weight management.", es: "Combo de proteína, termogénico y soporte de carbohidratos para un control de peso estructurado." },
     benefits: { en: ["Five complementary products for weight management", "Supports fat metabolism and appetite control", "Pairs protein nutrition with carbohydrate support"], es: ["Cinco productos complementarios para el control de peso", "Apoya el metabolismo de grasas y el control del apetito", "Combina nutrición proteica con soporte de carbohidratos"] },
     ingredients: "1 Protein Active Fit (Chocolate & Hazelnut) + 1 Thermo T3 + 1 NoCarb-T + 1 Vita Xtra T+ + 1 Prunex1",
@@ -989,7 +958,7 @@ export const products: ProductData[] = [
   {
     id: "weight-control-combo-2", slug: "weight-control-combo-2",
     name: { en: "Weight Control Combo #2", es: "Combo Control de Peso #2" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Weight-and-performance combo with sport protein, pre/post nutrition, and metabolism support.", es: "Combo de control de peso y rendimiento con proteína deportiva, nutrición pre/post y soporte metabólico." },
     benefits: { en: ["Built for active, weight-conscious lifestyles", "Pre- and post-workout nutrition included", "Supports fat metabolism and recovery"], es: ["Diseñado para estilos de vida activos y conscientes del peso", "Incluye nutrición pre y post entrenamiento", "Apoya el metabolismo de grasas y la recuperación"] },
     ingredients: "1 Protein Active Sport (Vanilla & Cinnamon) + 1 Pre Sport + 1 Post Sport + 1 NoCarb-T + 1 Thermo T3",
@@ -1004,7 +973,7 @@ export const products: ProductData[] = [
   {
     id: "weight-control-combo-4", slug: "weight-control-combo-4",
     name: { en: "Weight Control Combo #4", es: "Combo Control de Peso #4" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Waistline-focused combo pairing carb support, thermogenics, and gourmet coffee.", es: "Combo enfocado en las medidas que combina soporte de carbohidratos, termogénicos y café gourmet." },
     benefits: { en: ["Targets waistline and measurements", "Combines thermogenic and carbohydrate support", "Includes gourmet coffee for appetite control"], es: ["Enfocado en las medidas y la cintura", "Combina soporte termogénico y de carbohidratos", "Incluye café gourmet para el control del apetito"] },
     ingredients: "1 NoCarb-T + 1 Thermo T3 + 1 Café & Café Fit + 1 Prunex1 + 1 Vita Xtra T+",
@@ -1019,7 +988,7 @@ export const products: ProductData[] = [
   {
     id: "lifestyle-combo-1", slug: "lifestyle-combo-1",
     name: { en: "Life Style Combo #1", es: "Combo Estilo de Vida #1" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Lifestyle combo for beauty, hormonal balance, and mental wellbeing.", es: "Combo de estilo de vida para la belleza, el equilibrio hormonal y el bienestar mental." },
     benefits: { en: ["Supports beauty and skin from within", "Balances focus by day and calm by night", "Five products for everyday wellbeing"], es: ["Apoya la belleza y la piel desde adentro", "Equilibra el enfoque de día y la calma de noche", "Cinco productos para el bienestar diario"] },
     ingredients: "1 Youth Elixir + 1 Beauty-In + 1 Probal + 1 ON + 1 OFF",
@@ -1034,7 +1003,7 @@ export const products: ProductData[] = [
   {
     id: "lifestyle-combo-2", slug: "lifestyle-combo-2",
     name: { en: "Life Style Combo #2", es: "Combo Estilo de Vida #2" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Lifestyle combo focused on digestion, balance, and daily energy.", es: "Combo de estilo de vida enfocado en la digestión, el equilibrio y la energía diaria." },
     benefits: { en: ["Supports digestion and urinary balance", "Daily antioxidant energy", "Helps manage carbohydrates and metabolism"], es: ["Apoya la digestión y el equilibrio urinario", "Energía antioxidante diaria", "Ayuda a manejar carbohidratos y metabolismo"] },
     ingredients: "1 Liquid Fiber + 1 Berry Balance + 1 Vita Xtra T+ + 1 NoCarb-T + 1 Thermo T3",
@@ -1049,7 +1018,7 @@ export const products: ProductData[] = [
   {
     id: "lifestyle-combo-3", slug: "lifestyle-combo-3",
     name: { en: "Life Style Combo #3", es: "Combo Estilo de Vida #3" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Lifestyle combo for cleansing and everyday balance.", es: "Combo de estilo de vida para la limpieza y el equilibrio diario." },
     benefits: { en: ["Alkalizing and cleansing support", "Probiotic and urinary balance", "Gourmet coffee for appetite control"], es: ["Soporte alcalinizante y de limpieza", "Equilibrio probiótico y urinario", "Café gourmet para el control del apetito"] },
     ingredients: "1 Alpha Balance + 1 Café & Café Fit + 1 Berry Balance + 1 Flora Liv + 1 NoCarb-T",
@@ -1064,7 +1033,7 @@ export const products: ProductData[] = [
   {
     id: "anti-age-combo-1", slug: "anti-age-combo-1",
     name: { en: "Anti-Age Combo #1", es: "Combo Anti-Edad #1" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Anti-aging combo for radiant skin and daily vitality.", es: "Combo anti-edad para una piel radiante y vitalidad diaria." },
     benefits: { en: ["Collagen and antioxidant skin support", "Daily energy and hydration", "Five products for youthful vitality"], es: ["Soporte de colágeno y antioxidantes para la piel", "Energía e hidratación diaria", "Cinco productos para una vitalidad juvenil"] },
     ingredients: "1 Vita Xtra T+ + 1 Berry Balance + 1 Beauty-In + 1 Liquid Fiber + 1 Xtra Mile",
@@ -1079,7 +1048,7 @@ export const products: ProductData[] = [
   {
     id: "anti-age-combo-2", slug: "anti-age-combo-2",
     name: { en: "Anti-Age Combo #2", es: "Combo Anti-Edad #2" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Anti-aging combo balancing metabolism, vitality, and immunity.", es: "Combo anti-edad que equilibra metabolismo, vitalidad e inmunidad." },
     benefits: { en: ["Supports metabolism and youthful vitality", "Immune and antioxidant support", "Helps invigorate body and mind"], es: ["Apoya el metabolismo y la vitalidad juvenil", "Soporte inmune y antioxidante", "Ayuda a vigorizar cuerpo y mente"] },
     ingredients: "1 NoCarb-T + 1 Thermo T3 + 1 Youth Elixir + 1 Vera+ + 1 Passion",
@@ -1094,7 +1063,7 @@ export const products: ProductData[] = [
   {
     id: "anti-age-combo-3", slug: "anti-age-combo-3",
     name: { en: "Anti-Age Combo #3", es: "Combo Anti-Edad #3" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Anti-aging combo supporting joints, beauty, and vitality.", es: "Combo anti-edad que apoya articulaciones, belleza y vitalidad." },
     benefits: { en: ["Joint flexibility and mobility support", "Collagen and beauty from within", "Digestive and vitality support"], es: ["Soporte de flexibilidad y movilidad articular", "Colágeno y belleza desde adentro", "Soporte digestivo y de vitalidad"] },
     ingredients: "1 Prunex1 + 1 Golden FLX + 1 NoCarb-T + 1 Passion + 1 Beauty-In",
@@ -1109,7 +1078,7 @@ export const products: ProductData[] = [
   {
     id: "anti-age-combo-4", slug: "anti-age-combo-4",
     name: { en: "Anti-Age Combo #4", es: "Combo Anti-Edad #4" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Anti-aging combo for skin, balance, and immune wellbeing.", es: "Combo anti-edad para la piel, el equilibrio y el bienestar inmune." },
     benefits: { en: ["Skin elasticity and collagen support", "Hormonal and urinary balance", "Immune and antioxidant wellbeing"], es: ["Soporte de elasticidad de la piel y colágeno", "Equilibrio hormonal y urinario", "Bienestar inmune y antioxidante"] },
     ingredients: "1 Probal + 1 Beauty-In + 1 Berry Balance + 1 Youth Elixir + 1 Gano+ Cappuccino",
@@ -1129,7 +1098,7 @@ export const products: ProductData[] = [
   {
     id: "seasonal-fathers-day-gt-1", slug: "combo-dia-del-padre-probix-nocarb",
     name: { en: "Father's Day: Probix + NoCarb-T", es: "Día del Padre: Probix + NoCarb-T" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Father's Day special combo: Probix + NoCarb-T for digestive and weight management support.", es: "Combo especial del Día del Padre: Probix + NoCarb-T para soporte digestivo y de control de peso." },
     benefits: { en: ["Special Father's Day gift combo", "Digestive and weight management support", "Two premium products at a special price"], es: ["Combo especial de regalo del Día del Padre", "Soporte digestivo y de control de peso", "Dos productos premium a precio especial"] },
     ingredients: "Probix + NoCarb-T",
@@ -1144,7 +1113,7 @@ export const products: ProductData[] = [
   {
     id: "seasonal-fathers-day-gt-2", slug: "combo-dia-del-padre-sport",
     name: { en: "Father's Day: BioPro+ Sport + Pre Sport", es: "Día del Padre: BioPro+ Sport + Pre Sport" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Father's Day sport combo: BioPro+ Sport + Pre Sport for active dads.", es: "Combo deportivo del Día del Padre: BioPro+ Sport + Pre Sport para papás activos." },
     benefits: { en: ["Perfect gift for active fathers", "Complete sport nutrition support", "Two premium sport products"], es: ["Regalo perfecto para padres activos", "Soporte completo de nutrición deportiva", "Dos productos deportivos premium"] },
     ingredients: "BioPro+ Sport + Pre Sport",
@@ -1159,7 +1128,7 @@ export const products: ProductData[] = [
   {
     id: "seasonal-fathers-day-gt-3", slug: "combo-dia-del-padre-mental",
     name: { en: "Father's Day: ON + No Stress", es: "Día del Padre: ON + No Stress" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Father's Day mental wellness combo: ON + No Stress for focus and relaxation.", es: "Combo de bienestar mental del Día del Padre: ON + No Stress para enfoque y relajación." },
     benefits: { en: ["Mental wellness gift for dads", "Focus and relaxation support", "Two premium mental stamina products"], es: ["Regalo de bienestar mental para papás", "Soporte de enfoque y relajación", "Dos productos premium de rendimiento mental"] },
     ingredients: "ON + No Stress",
@@ -1174,7 +1143,7 @@ export const products: ProductData[] = [
   {
     id: "seasonal-fathers-day-us-1", slug: "fathers-day-on-off",
     name: { en: "Father's Day: ON + OFF", es: "Día del Padre: ON + OFF" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Father's Day special: ON + OFF for the dad who needs focus by day and calm by night.", es: "Especial del Día del Padre: ON + OFF para el papá que necesita enfoque de día y calma de noche." },
     benefits: { en: ["Perfect balance of focus and relaxation", "Father's Day special pricing", "Two essential mental wellness products"], es: ["Equilibrio perfecto de enfoque y relajación", "Precio especial del Día del Padre", "Dos productos esenciales de bienestar mental"] },
     ingredients: "ON + OFF",
@@ -1189,7 +1158,7 @@ export const products: ProductData[] = [
   {
     id: "seasonal-fathers-day-us-2", slug: "fathers-day-protein-sport",
     name: { en: "Father's Day: Protein Active Sport + Shaker", es: "Día del Padre: Protein Active Sport + Shaker" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Father's Day sport gift: Protein Active Sport Chocolate with a premium shaker bottle.", es: "Regalo deportivo del Día del Padre: Protein Active Sport Chocolate con botella shaker premium." },
     benefits: { en: ["Includes premium shaker bottle", "100% plant-based sport protein", "Ready-to-gift Father's Day set"], es: ["Incluye botella shaker premium", "Proteína deportiva 100% vegetal", "Set listo para regalar del Día del Padre"] },
     ingredients: "Protein Active Sport (Chocolate) + Shaker Bottle",
@@ -1204,7 +1173,7 @@ export const products: ProductData[] = [
   {
     id: "seasonal-fathers-day-us-3", slug: "fathers-day-rexet-nocarb",
     name: { en: "Father's Day: Rexet + NoCarb-T", es: "Día del Padre: Rexet + NoCarb-T" },
-    category: "combo", productLine: "combo",
+    category: "combo",
     shortDescription: { en: "Father's Day detox combo: Rexet + NoCarb-T for cleansing and carbohydrate management.", es: "Combo detox del Día del Padre: Rexet + NoCarb-T para limpieza y manejo de carbohidratos." },
     benefits: { en: ["Detox and weight management support", "Father's Day special pricing", "Two complementary wellness products"], es: ["Soporte de desintoxicación y manejo de peso", "Precio especial del Día del Padre", "Dos productos de bienestar complementarios"] },
     ingredients: "Rexet + NoCarb-T",
